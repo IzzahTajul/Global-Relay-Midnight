@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Midnight Relay</title>
+<link rel="stylesheet" href="style.css" onerror="this.dataset.failed='true'">
+<link rel="stylesheet" href="visuals/theme.css" onerror="this.dataset.failed='true'">
+<div id="loading">
+    <h1>Global Midnight Relay</h1>
+    <progress id="loadProgress" value="0" max="1" aria-label="Loading game"></progress>
+    <p id="loadMessage" role="status">Loading landmarks…</p>
+    <button id="loadRetry" type="button" hidden onclick="location.reload()">Try again</button>
+</div>
+<main hidden>
+    <header><b id="progress"></b><span id="rockets" hidden></span><strong id="timer"></strong><button id="sound"
+            type="button">Sound on</button><button id="pause" type="button">Pause</button></header>
+    <p id="kicker" hidden></p>
+    <h1 id="title"></h1>
+    <p id="sub" hidden></p>
+    <section>
+        <div id="city">
+            <div id="cityArt"></div>
+            <div id="puzzleGrid" hidden></div>
+            <div id="scrambleBox" hidden></div>
+            <div id="scanline" hidden></div><span id="mystery" hidden>?</span>
+        </div><img id="cover" src="assets/cover.jpg" alt="Global Midnight Relay"><svg id="map" viewBox="0 0 360 180"
+            aria-label="Illustrated relay route">
+            <image href="visuals/world.svg" width="360" height="180" />
+            <g id="route"></g>
+        </svg>
+        <div id="bonusCard" hidden></div>
+        <div id="results" hidden></div>
+    </section>
+    <ol id="routeKey" hidden></ol>
+    <div id="factCard" hidden></div>
+    <p id="hint" aria-live="polite"></p>
+    <div id="rail"><i id="spark"></i></div>
+    <footer><button id="homeBtn" type="button" hidden>Home</button><button id="hintBtn" type="button" hidden>Remove one
+            wrong city · 1 rocket</button><button id="action" type="button">Play</button></footer>
+</main><canvas id="show"></canvas>
+<script>
+    function loadingFailed() {
+        document.getElementById('loadMessage').textContent = 'Could not load the game. Check the game files or connection and try again.'
+        document.getElementById('loadRetry').hidden = false
+    }
+</script>
+<script onerror="loadingFailed()" src="visuals/effects.js"></script>
+<script onerror="loadingFailed()" src="Relay25/relay.js"></script>
+<script onerror="loadingFailed()" src="game.js"></script>
+
+</html>

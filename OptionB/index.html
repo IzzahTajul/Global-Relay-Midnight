@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Midnight Relay</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="visuals/theme.css">
+<main>
+<header><b id="progress"></b><strong id="timer"></strong><button id="sound">Sound on</button><button id="pause">Pause</button></header>
+<h1 id="title"></h1>
+<section><div id="city"></div><img id="cover" src="visuals/cover.jpg" alt="Global Midnight Relay"><svg id="map" viewBox="0 0 360 180" aria-label="Illustrated relay route">
+<image href="visuals/world.svg" width="360" height="180"/>
+<g id="route"></g></svg></section>
+<p id="hint" aria-live="polite"></p>
+<div id="rail"><i id="spark"></i></div>
+<footer><button id="action">Play</button></footer>
+</main><canvas id="show"></canvas><script src="visuals/effects.js"></script>
+<script src="game.js"></script>
+</html>

@@ -1,0 +1,113 @@
+﻿/* Quiet, squared-off rail targets contrast with the raised action buttons. */
+#rail span {
+  border:1px solid #6097c4; border-bottom:3px solid #528ab4; border-radius:5px;
+  color:#d9efff; background:linear-gradient(#193561,#0c1c40); box-shadow:inset 0 1px #fff2;
+}
+#rail span.active {background:linear-gradient(#c9780e,#7b3905);border-color:#ffdf84;color:white;box-shadow:0 0 12px #ffb82485}
+#rail span.crossed {filter:grayscale(1);opacity:.48}
+#kicker[data-found]::after{content:"  ·  " attr(data-found) " found";color:#88e9ee}
+#how,#collect,#skip,dialog button {
+  background:linear-gradient(#234572,#10294e);border:1px solid #75c5d9;
+  box-shadow:inset 0 1px #ffffff28,0 3px #05132c;color:#c6f9ff;
+  font-size:clamp(13px,2.1vmin,17px);padding:7px 17px
+}
+body[data-phase=home] #action {min-width:180px}
+#cover {box-shadow:0 0 22px #088ba64d}
+#award {
+  margin:2px auto; padding:6px 16px;border:2px solid #ffda78;border-radius:12px;
+  background:linear-gradient(110deg,#442919,#231e35,#442919);color:#ffe292;
+  box-shadow:inset 0 0 10px #ffc24c36,0 0 14px #ffbd3633;font-size:clamp(12px,2.1vmin,18px)
+}
+button:focus-visible,input:focus-visible {outline:3px solid white;outline-offset:3px}
+dialog {
+  margin:auto;padding:0;max-width:none;max-height:none;width:100%;height:100%;border:0;
+  background:radial-gradient(ellipse at 50% 115%,#164675,#081637 65%,#030a24);color:#fff9e7;
+  font:inherit;overflow:hidden
+}
+dialog[open]{display:grid;place-items:center;padding:clamp(7px,2vmin,20px)}
+dialog::backdrop{background:#030a24}
+.panel{
+  width:min(100%,740px);max-height:100%;min-height:0;display:flex;flex-direction:column;
+  gap:clamp(8px,1.9vmin,16px);padding:clamp(12px,3vmin,26px);border-radius:22px;border:2px solid #62e1de;
+  background:linear-gradient(160deg,#122f56,#081838 54%,#0c2348);box-shadow:0 16px 46px #01061c99,inset 0 2px #ffffff32
+}
+dialog h2 {margin:0;color:#ffdd85;font-size:clamp(20px,3.6vmin,30px);text-shadow:0 2px #653818}
+dialog h2:before,dialog h2:after {content:'✦';color:#73e9df;margin:0 12px;font-size:.6em;vertical-align:middle}
+dialog nav{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:6px}
+dialog nav button{border-radius:12px;padding:6px 3px}
+dialog button[aria-pressed=true],dialog .primary{
+  background:linear-gradient(#39d8cc,#057b90 74%);border:2px solid #ffda79;color:white;
+  box-shadow:inset 0 2px #ffffff59,0 3px #a5661c
+}
+dialog .primary{min-width:145px;font-size:clamp(15px,2.4vmin,20px)}
+dialog footer {padding-bottom:4px;gap:12px}
+.pages,#shelf {min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#34869a #0c2348;scrollbar-width:thin}
+.pages {padding:3px;font-size:clamp(13px,2.1vmin,17px)}
+.pages p,#albumCount {color:#86ede8;letter-spacing:.03em}
+.metrics,.medals {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metrics {margin-bottom:12px}
+.metrics>div,.medals>div,#exhibit,#settings label {
+  background:#102c51;border:1px solid #325884;border-radius:12px;color:#c2ddf4;padding:10px
+}
+.metrics b {display:block;font-size:1.45em;color:#ffdc80}
+.visited{margin:4px auto;line-height:1.55}
+.medals{grid-template-columns:repeat(2,1fr);margin-top:10px;text-align:left}
+.medals>div{display:flex;align-items:center;gap:12px}
+.medals i,#exhibit span{
+  display:grid;place-items:center;flex:none;font-style:normal;font-size:24px;width:44px;aspect-ratio:1;
+  background:linear-gradient(#325582,#193256);border:2px solid #6e94ba;border-radius:50%;color:#94b5d6
+}
+.medals .earned {border-color:#dfa952;background:linear-gradient(115deg,#563a21,#1e2c4c)}
+.earned i{color:#fff0aa;background:linear-gradient(#e6931a,#754306);border-color:#ffdb6f}
+.medals b {color:white}
+.medals small,.medals em {display:block;margin-top:3px;font-size:clamp(11px,1.8vmin,14px);line-height:1.22}
+.medals em {font-style:normal;color:#87c7da}
+.earned em,.earned b{color:#ffde87}
+#settings {display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:5px}
+#settings label {display:flex;align-items:center;gap:9px;text-align:left;min-height:48px}
+#settings input {margin:0;accent-color:#5ce6d6;cursor:pointer;height:26px}
+#settings input[type=checkbox] {width:22px;flex:none}
+#settings input[type=range] {width:0;flex:1}
+#settings output {min-width:4ch;color:#ffde87}
+#confirmHome p {font-size:14px;margin-bottom:8px}
+#exhibit {display:flex;align-items:center;text-align:left;gap:14px;min-height:105px}
+#exhibit img {width:34%;height:clamp(95px,26vmin,200px);object-fit:contain}
+#exhibit h3{margin:0;color:#ffda80;font-size:clamp(17px,3vmin,24px)}
+#exhibit b {color:#81e5e2}
+#exhibit p{margin-top:8px;line-height:1.4;font-size:clamp(13px,2vmin,17px)}
+#shelf {display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:5px}
+#shelf button{padding:1px;min-height:42px;height:clamp(44px,10vmin,78px);border-radius:9px}
+#shelf img{width:100%;height:100%;object-fit:contain}
+#shelf button:disabled{color:#89abc9;background:#0b1c3b;border-color:#375275;cursor:default;font-size:21px}
+body.reduced *,body.reduced *::before,body.reduced *::after{transition:none!important;animation:none!important}
+@media(max-width:540px){
+  body[data-phase=home] #action,body[data-phase=end] #action{order:-1;flex-basis:100%;padding:7px}
+  #how,#collect,#skip{padding:7px 12px}
+  .medals{grid-template-columns:1fr}
+  .medals>div{padding:7px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  #settings{grid-template-columns:1fr}
+  #shelf{grid-template-columns:repeat(4,1fr)}
+  #shelf button{height:clamp(44px,8vh,64px)}
+  #exhibit{gap:8px;padding:8px}
+  #exhibit img{width:30%}
+  #exhibit h3{font-size:16px}
+  #exhibit p{font-size:12px}
+}
+@media(max-height:520px){
+  .panel{padding:9px 14px;gap:6px}
+  .metrics>div,.medals>div,#settings label{padding:5px}
+  .metrics,.medals{gap:5px}
+  .metrics{margin-bottom:5px}
+  .medals i{width:32px;font-size:18px}
+  .medals>div{padding:3px 6px}
+  .medals{margin-top:6px}
+  .medals small,.medals em{margin-top:1px}
+  #settings label{min-height:40px}
+  #exhibit{padding:5px;min-height:76px}
+  #exhibit img{height:20vmin;width:24%}
+  #exhibit p{margin-top:3px}
+  #shelf{gap:4px}
+  #results .achievements{gap:3px}
+  #results .unlock{padding:2px 8px}
+}
